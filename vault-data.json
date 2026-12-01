@@ -1,6 +1,14 @@
 {
   "games": [
     {
+      "id": "1796143037797",
+      "title": "The Legend of Zelda: Minish Cap",
+      "platform": "GBA",
+      "img": "https://imgs.search.brave.com/J66R_BXFo7hCNeDah6gGlRe1WlGFke6nBDcM3bhZYPY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJjYXZlLmNv/bS93cC93cDEwMDMx/Njg2LmpwZw",
+      "tag": "JUGANDO",
+      "rating": null
+    },
+    {
       "id": "1794267742506",
       "title": "The Legend of Zelda: Breath of the Wild",
       "platform": "Wii U, PC, Switch",
