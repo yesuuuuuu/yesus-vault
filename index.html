@@ -303,24 +303,26 @@
         .accordion-section.active .accordion-body { max-height: 4000px; transition: max-height 0.5s ease-in-out; }
         .accordion-content { padding: 2rem; }
 
-        .games-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem; }
-        @media (max-width: 1200px) { .games-grid { grid-template-columns: repeat(3, 1fr); } }
-        @media (max-width: 850px) { .games-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 550px) { .games-grid { grid-template-columns: 1fr; } }
+        .games-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.1rem; }
+        @media (max-width: 1350px) { .games-grid { grid-template-columns: repeat(6, 1fr); } }
+        @media (max-width: 1100px) { .games-grid { grid-template-columns: repeat(5, 1fr); } }
+        @media (max-width: 850px) { .games-grid { grid-template-columns: repeat(4, 1fr); gap: 0.9rem; } }
+        @media (max-width: 600px) { .games-grid { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; } }
+        @media (max-width: 400px) { .games-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; } }
 
         .game-card {
             background: var(--bg-paper); border: 1px solid var(--border-wood);
-            border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;
+            border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;
             transition: all 0.3s ease; position: relative; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
         }
 
         .game-card:hover { border-color: var(--accent-gold); box-shadow: 0 8px 22px rgba(198, 146, 20, 0.15); transform: translateY(-4px); }
-        .game-img-wrap { width: 100%; height: 170px; position: relative; background: #000; overflow: hidden; }
+        .game-img-wrap { width: 100%; aspect-ratio: 1 / 1; height: auto; position: relative; background: #000; overflow: hidden; }
         .game-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
         .game-card:hover .game-img { transform: scale(1.06); }
 
         .game-card-actions {
-            position: absolute; top: 10px; right: 10px; display: flex; gap: 6px;
+            position: absolute; top: 6px; right: 6px; display: flex; gap: 4px;
             opacity: 0; transition: opacity 0.25s ease; z-index: 2;
         }
 
@@ -328,23 +330,23 @@
 
         .card-action-btn {
             background: var(--card-bg); border: 1px solid var(--wood-medium);
-            color: var(--wood-dark); width: 34px; height: 34px; border-radius: 50%;
+            color: var(--wood-dark); width: 28px; height: 28px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center; cursor: pointer;
-            font-size: 0.85rem; transition: all 0.2s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            font-size: 0.75rem; transition: all 0.2s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
         }
 
         .card-action-btn:hover { background: var(--wood-dark); color: var(--bg-paper); }
         .card-action-btn.btn-delete:hover { background: var(--tag-abandonados); border-color: var(--tag-abandonados); color: #fff; }
 
-        .game-details { padding: 1.2rem; display: flex; flex-direction: column; flex-grow: 1; gap: 0.6rem; }
-        .game-title { font-family: 'Cinzel', 'Noto Serif JP', serif; font-size: 1.15rem; font-weight: 700; color: var(--wood-dark); line-height: 1.35; }
-        .game-platform { font-size: 0.82rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
-        .game-score-row { display: flex; align-items: center; gap: 0.4rem; color: var(--accent-gold); font-size: 0.95rem; font-weight: 700; }
+        .game-details { padding: 0.7rem 0.75rem; display: flex; flex-direction: column; flex-grow: 1; gap: 0.35rem; }
+        .game-title { font-family: 'Cinzel', 'Noto Serif JP', serif; font-size: 0.9rem; font-weight: 700; color: var(--wood-dark); line-height: 1.25; }
+        .game-platform { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; }
+        .game-score-row { display: flex; align-items: center; gap: 0.3rem; color: var(--accent-gold); font-size: 0.8rem; font-weight: 700; }
 
         .game-tag-badge {
             align-self: flex-start; font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; padding: 0.25rem 0.65rem;
-            border-radius: 4px; text-transform: uppercase; margin-top: 0.2rem;
+            font-size: 0.6rem; font-weight: 700; letter-spacing: 0.7px; padding: 0.18rem 0.45rem;
+            border-radius: 4px; text-transform: uppercase; margin-top: auto;
         }
 
         .tag-completados, .tag-vistos { background: rgba(74, 124, 89, 0.15); color: var(--tag-completados); border: 1px solid var(--tag-completados); }
