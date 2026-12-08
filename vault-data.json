@@ -1,6 +1,14 @@
 {
   "games": [
     {
+      "id": "1796753629918",
+      "title": "Cyberpunk 2077",
+      "platform": "PC",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTT0RmTnugncnOEk762UJVmwfvWug1Hke9Uizt8sbcNYA&s=10",
+      "tag": "COMPLETADOS",
+      "rating": "10"
+    },
+    {
       "id": "1796143233403",
       "title": "Blur",
       "platform": "PS3",
