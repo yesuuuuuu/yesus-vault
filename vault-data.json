@@ -1,6 +1,14 @@
 {
   "games": [
     {
+      "id": "1796755614476",
+      "title": "Inazuma Eleven Go: Chrono Stones Llamarada",
+      "platform": "3DS",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-n2jS6vyrj3YTu2Pjyk_nnXnZB1Khn10fTLljZNQEbnWsiiPZ",
+      "tag": "COMPLETADOS",
+      "rating": "10"
+    },
+    {
       "id": "1796755434850",
       "title": "Inazuma Eleven Go: Luz",
       "platform": "3DS",
