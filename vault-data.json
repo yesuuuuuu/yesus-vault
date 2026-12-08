@@ -1,6 +1,14 @@
 {
   "games": [
     {
+      "id": "1796755434850",
+      "title": "Inazuma Eleven Go: Luz",
+      "platform": "3DS",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8mF4vIsuRqYin4_dbl2KWwGJFqpPbmous1k4Ei2b3Ar-B0gZqyvMkyJ6z&s=10",
+      "tag": "COMPLETADOS",
+      "rating": null
+    },
+    {
       "id": "1796755211267",
       "title": "Inazuma Eleven 3: La Amenaza del Ogro",
       "platform": "3DS",
