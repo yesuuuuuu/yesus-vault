@@ -1,6 +1,14 @@
 {
   "games": [
     {
+      "id": "1796755211267",
+      "title": "Inazuma Eleven 3: La Amenaza del Ogro",
+      "platform": "3DS",
+      "img": "https://static.wikia.nocookie.net/inazuma/images/d/d7/La_llegada_del_Instituto_Ogro_%28VJ%29.png/revision/latest/scale-to-width-down/250?cb=20140911144528&path-prefix=es",
+      "tag": "COMPLETADOS",
+      "rating": null
+    },
+    {
       "id": "1796754615453",
       "title": "Inazuma Eleven 3: Fuego Explosivo",
       "platform": "3DS",
