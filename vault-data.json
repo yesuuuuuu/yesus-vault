@@ -4,7 +4,7 @@
       "id": "1796755614476",
       "title": "Inazuma Eleven Go: Chrono Stones Llamarada",
       "platform": "3DS",
-      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiMWzd8n0iFTeSa5gmVqjjIqUtJcHq7ZrNwg&s",
+      "img": "https://as.com/ocio/imagenes/2015/01/23/juegos/1422037202_861686_1422037243_noticia_grande.jpg",
       "tag": "COMPLETADOS",
       "rating": "10"
     },
@@ -140,6 +140,13 @@
   "movies": [],
   "anime": [],
   "hof": [
+    {
+      "id": "1796755666065",
+      "title": "Inazuma Eleven Go: Chrono Stones Llamarada",
+      "type": "Videojuego",
+      "img": "https://as.com/ocio/imagenes/2015/01/23/juegos/1422037202_861686_1422037243_noticia_grande.jpg",
+      "quote": "Puntuación personal: 10/10"
+    },
     {
       "id": "1796753746113",
       "title": "Elden Ring",
