@@ -1,6 +1,14 @@
 {
   "games": [
     {
+      "id": "1796754181353",
+      "title": "Inazuma Eleven 2: Ventisca Eterna",
+      "platform": "DS",
+      "img": "https://i.pinimg.com/736x/c8/63/15/c863159ca1c5a7c6acf3ec0ef8221c9d.jpg",
+      "tag": "COMPLETADOS",
+      "rating": null
+    },
+    {
       "id": "1796753961206",
       "title": "Inazuma Eleven",
       "platform": "DS, 3DS",
