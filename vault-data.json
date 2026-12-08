@@ -1,6 +1,14 @@
 {
   "games": [
     {
+      "id": "1796754615453",
+      "title": "Inazuma Eleven 3: Fuego Explosivo",
+      "platform": "3DS",
+      "img": "https://imagenes.hobbyconsolas.com/files/image_1920_1080/uploads/imagenes/2023/04/25/6901f8d9cb59a.jpeg",
+      "tag": "COMPLETADOS",
+      "rating": null
+    },
+    {
       "id": "1796754347982",
       "title": "Inazuma Eleven 2: Tormenta de Fuego",
       "platform": "DS",
