@@ -1,6 +1,14 @@
 {
   "games": [
     {
+      "id": "1796753849491",
+      "title": "Inazuma Eleven: Victory Road",
+      "platform": "PC",
+      "img": "https://upload.wikimedia.org/wikipedia/en/a/a5/Inazuma_Eleven_Victory_Road_Steam_artwork.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "tag": "COMPLETADOS",
+      "rating": "7"
+    },
+    {
       "id": "1796753741644",
       "title": "Elden Ring",
       "platform": "PC",
