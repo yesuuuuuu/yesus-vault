@@ -1,6 +1,14 @@
 {
   "games": [
     {
+      "id": "1796753961206",
+      "title": "Inazuma Eleven",
+      "platform": "DS, 3DS",
+      "img": "https://i.pinimg.com/736x/e8/91/03/e89103abf1b8e358a36268aa58c83682.jpg",
+      "tag": "COMPLETADOS",
+      "rating": null
+    },
+    {
       "id": "1796753849491",
       "title": "Inazuma Eleven: Victory Road",
       "platform": "PC",
