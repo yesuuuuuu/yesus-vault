@@ -1,6 +1,14 @@
 {
   "games": [
     {
+      "id": "1797167356724",
+      "title": "Final Fantasy VII Remake Intergrade",
+      "platform": "PC",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeyxKcvCkGEfRMfafbuJxBbjExjD-1NN2uzO1G-qiXnP4Ae8CGQgZrhlU&s=10",
+      "tag": "JUGANDO",
+      "rating": null
+    },
+    {
       "id": "1796755614476",
       "title": "Inazuma Eleven Go: Chrono Stones Llamarada",
       "platform": "3DS",
