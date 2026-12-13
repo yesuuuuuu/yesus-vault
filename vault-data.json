@@ -1,6 +1,14 @@
 {
   "games": [
     {
+      "id": "1797167444567",
+      "title": "Pokémon Emerald Rogue",
+      "platform": "Switch (ROM)",
+      "img": "https://preview.redd.it/opinions-on-jessies-wobbuffet-v0-lmxthhgm0h7c1.jpeg?auto=webp&s=efe9b868528083b5e4d0acfe27bd690425280f2d",
+      "tag": "JUGANDO",
+      "rating": null
+    },
+    {
       "id": "1797167356724",
       "title": "Final Fantasy VII Remake Intergrade",
       "platform": "PC",
