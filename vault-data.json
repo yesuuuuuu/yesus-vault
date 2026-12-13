@@ -1,6 +1,14 @@
 {
   "games": [
     {
+      "id": "1797167889944",
+      "title": "The Legend of Zelda: Tears of the Kingdom",
+      "platform": "Switch, Switch 2",
+      "img": "https://images.steamusercontent.com/ugc/2053120390732614825/7F936B8FE9205C7164C2F323D5E844B2FBE56D6A/?imw=512&&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false",
+      "tag": "EN PAUSA",
+      "rating": null
+    },
+    {
       "id": "1797167497626",
       "title": "Fortnite",
       "platform": "PC, PS4",
