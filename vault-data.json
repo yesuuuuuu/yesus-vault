@@ -1,6 +1,14 @@
 {
   "games": [
     {
+      "id": "1797168361203",
+      "title": "NieR:Automata",
+      "platform": "PC",
+      "img": "https://i0.wp.com/bloody-disgusting.com/wp-content/uploads/2019/02/nierautomata.jpg?resize=830%2C535&ssl=1",
+      "tag": "ABANDONADOS",
+      "rating": null
+    },
+    {
       "id": "1797167889944",
       "title": "The Legend of Zelda: Tears of the Kingdom",
       "platform": "Switch, Switch 2",
