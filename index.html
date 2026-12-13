@@ -38,6 +38,7 @@
             --tag-online: #f4a56a;
             --tag-abandonados: #f28b9b;
             --tag-pendientes: #ecd27a;
+            --tag-pausa: #d4a5f0;
 
             --font-display: 'Fraunces', Georgia, serif;
             --font-body: 'Nunito', system-ui, sans-serif;
@@ -66,6 +67,7 @@
             --tag-online: #c2561c;
             --tag-abandonados: #b3324a;
             --tag-pendientes: #8a6d0a;
+            --tag-pausa: #8a45b8;
         }
 
         html:has(body.light-mode) { color-scheme: light; }
@@ -244,6 +246,7 @@
         .accordion-section[data-tag="ONLINE"] .accordion-title { color: var(--tag-online); }
         .accordion-section[data-tag="PENDIENTES"] .accordion-title { color: var(--tag-pendientes); }
         .accordion-section[data-tag="ABANDONADOS"] .accordion-title { color: var(--tag-abandonados); }
+        .accordion-section[data-tag="EN PAUSA"] .accordion-title { color: var(--tag-pausa); }
 
         .accordion-count { background: rgba(167, 139, 250, 0.16); color: var(--ink-2); font-size: 0.82rem; font-weight: 700; padding: 0.15rem 0.65rem; border-radius: 999px; }
         .accordion-icon { color: var(--ink-soft); transition: transform 0.3s ease; }
@@ -291,6 +294,7 @@
         .tag-online { color: var(--tag-online); background: color-mix(in srgb, var(--tag-online) 16%, transparent); }
         .tag-abandonados { color: var(--tag-abandonados); background: color-mix(in srgb, var(--tag-abandonados) 16%, transparent); }
         .tag-pendientes { color: var(--tag-pendientes); background: color-mix(in srgb, var(--tag-pendientes) 16%, transparent); }
+        .tag-en-pausa { color: var(--tag-pausa); background: color-mix(in srgb, var(--tag-pausa) 16%, transparent); }
 
         .empty-section-msg { color: var(--ink-soft); font-style: italic; text-align: center; padding: 2rem; }
 
@@ -543,14 +547,15 @@
                     <option value="JUGANDO">Jugando</option>
                     <option value="COMPLETADOS">Completados</option>
                     <option value="ONLINE">Online</option>
+                    <option value="EN PAUSA">En pausa</option>
                     <option value="PENDIENTES">Pendientes</option>
                     <option value="ABANDONADOS">Abandonados</option>
                 </select>
                 <select id="gamesSort" class="filter-select" onchange="renderGames()">
+                    <option value="ALPHA_ASC" selected>Título: A - Z</option>
                     <option value="DEFAULT">Orden: Más recientes</option>
                     <option value="RATING_DESC">Nota: Mayor a Menor</option>
                     <option value="RATING_ASC">Nota: Menor a Mayor</option>
-                    <option value="ALPHA_ASC">Título: A - Z</option>
                     <option value="ALPHA_DESC">Título: Z - A</option>
                 </select>
             </div>
@@ -581,13 +586,14 @@
                 <select id="moviesFilter" class="filter-select" onchange="renderMovies()">
                     <option value="ALL">Todas las etiquetas</option>
                     <option value="VISTOS">Vistos</option>
+                    <option value="EN PAUSA">En pausa</option>
                     <option value="PENDIENTES">Pendientes</option>
                 </select>
                 <select id="moviesSort" class="filter-select" onchange="renderMovies()">
+                    <option value="ALPHA_ASC" selected>Título: A - Z</option>
                     <option value="DEFAULT">Orden: Más recientes</option>
                     <option value="RATING_DESC">Nota: Mayor a Menor</option>
                     <option value="RATING_ASC">Nota: Menor a Mayor</option>
-                    <option value="ALPHA_ASC">Título: A - Z</option>
                     <option value="ALPHA_DESC">Título: Z - A</option>
                 </select>
             </div>
@@ -619,13 +625,14 @@
                     <option value="ALL">Todas las etiquetas</option>
                     <option value="VIENDO">Viendo</option>
                     <option value="COMPLETADOS">Completados</option>
+                    <option value="EN PAUSA">En pausa</option>
                     <option value="PENDIENTES">Pendientes</option>
                 </select>
                 <select id="animeSort" class="filter-select" onchange="renderAnime()">
+                    <option value="ALPHA_ASC" selected>Título: A - Z</option>
                     <option value="DEFAULT">Orden: Más recientes</option>
                     <option value="RATING_DESC">Nota: Mayor a Menor</option>
                     <option value="RATING_ASC">Nota: Menor a Mayor</option>
-                    <option value="ALPHA_ASC">Título: A - Z</option>
                     <option value="ALPHA_DESC">Título: Z - A</option>
                 </select>
             </div>
@@ -1004,6 +1011,8 @@
 
             const topNav = document.getElementById('topNav');
             topNav.style.display = viewId === 'mainMenu' ? 'none' : 'block';
+            const listContainers = { gamesList: 'gamesAccordionContainer', moviesList: 'moviesAccordionContainer', animeList: 'animeAccordionContainer' };
+            if (listContainers[viewId]) openAccordions[listContainers[viewId]] = new Set();
             renderActiveView();
             updateDashboardStats();
         }
@@ -1115,12 +1124,14 @@
             closeModal();
         }
 
+        const openAccordions = {};
+
         function sortItemsList(items, sortMode) {
             const list = [...items];
             if (sortMode === 'RATING_DESC') list.sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
             else if (sortMode === 'RATING_ASC') list.sort((a, b) => (parseFloat(a.rating) || 0) - (parseFloat(b.rating) || 0));
-            else if (sortMode === 'ALPHA_ASC') list.sort((a, b) => a.title.localeCompare(b.title));
-            else if (sortMode === 'ALPHA_DESC') list.sort((a, b) => b.title.localeCompare(a.title));
+            else if (sortMode === 'ALPHA_ASC') list.sort((a, b) => a.title.localeCompare(b.title, 'es', { sensitivity: 'base' }));
+            else if (sortMode === 'ALPHA_DESC') list.sort((a, b) => b.title.localeCompare(a.title, 'es', { sensitivity: 'base' }));
             return list;
         }
 
@@ -1130,6 +1141,7 @@
             const filterVal = document.getElementById(filterId).value;
             const sortVal = document.getElementById(sortId).value;
 
+            const openSet = openAccordions[containerId] || (openAccordions[containerId] = new Set());
             container.innerHTML = '';
             const sortedItems = sortItemsList(items, sortVal);
 
@@ -1143,7 +1155,8 @@
                 });
 
                 const sectionEl = document.createElement('div');
-                sectionEl.className = 'accordion-section active';
+                const isOpen = openSet.has(section.key) || (searchVal !== '' && sectionItems.length > 0);
+                sectionEl.className = 'accordion-section' + (isOpen ? ' active' : '');
                 sectionEl.setAttribute('data-tag', section.key);
 
                 sectionEl.innerHTML = `
@@ -1174,6 +1187,7 @@
                 { key: 'JUGANDO', label: 'JUGANDO' },
                 { key: 'COMPLETADOS', label: 'COMPLETADOS' },
                 { key: 'ONLINE', label: 'ONLINE' },
+                { key: 'EN PAUSA', label: 'EN PAUSA' },
                 { key: 'PENDIENTES', label: 'PENDIENTES' },
                 { key: 'ABANDONADOS', label: 'ABANDONADOS' }
             ], 'game');
@@ -1182,6 +1196,7 @@
         function renderMovies() {
             renderGenericAccordion('moviesAccordionContainer', movies, 'moviesSearch', 'moviesFilter', 'moviesSort', [
                 { key: 'VISTOS', label: 'VISTOS' },
+                { key: 'EN PAUSA', label: 'EN PAUSA' },
                 { key: 'PENDIENTES', label: 'PENDIENTES' }
             ], 'movie');
         }
@@ -1190,11 +1205,18 @@
             renderGenericAccordion('animeAccordionContainer', anime, 'animeSearch', 'animeFilter', 'animeSort', [
                 { key: 'VIENDO', label: 'VIENDO' },
                 { key: 'COMPLETADOS', label: 'COMPLETADOS' },
+                { key: 'EN PAUSA', label: 'EN PAUSA' },
                 { key: 'PENDIENTES', label: 'PENDIENTES' }
             ], 'anime');
         }
 
-        function toggleAccordion(headerEl) { headerEl.parentElement.classList.toggle('active'); }
+        function toggleAccordion(headerEl) {
+            const section = headerEl.parentElement;
+            const isOpen = section.classList.toggle('active');
+            const id = section.parentElement.id;
+            const openSet = openAccordions[id] || (openAccordions[id] = new Set());
+            if (isOpen) openSet.add(section.dataset.tag); else openSet.delete(section.dataset.tag);
+        }
 
         function createCardHTML(item, category) {
             const hasRating = item.rating !== null && item.rating !== undefined && item.rating !== '';
@@ -1211,7 +1233,7 @@
                         <h3 class="game-title">${item.title}</h3>
                         ${item.platform ? `<div class="game-platform">${item.platform}</div>` : ''}
                         ${hasRating ? `<div class="game-score-row"><i class="fa-solid fa-star"></i><span>${item.rating} / 10</span></div>` : ''}
-                        <span class="game-tag-badge tag-${item.tag.toLowerCase()}">${item.tag}</span>
+                        <span class="game-tag-badge tag-${item.tag.toLowerCase().replace(/\s+/g, '-')}">${item.tag}</span>
                     </div>
                 </div>
             `;
@@ -1229,7 +1251,7 @@
                 <img src="${chosen.img}" class="random-img" onerror="this.src='https://via.placeholder.com/600x400/241a3d/cdbff0?text=Vault'">
                 <h4 class="random-title">${chosen.title}</h4>
                 ${chosen.platform ? `<p style="color: var(--ink-soft); font-weight: 600;">${chosen.platform}</p>` : ''}
-                <span class="game-tag-badge tag-${chosen.tag.toLowerCase()}">${chosen.tag}</span>
+                <span class="game-tag-badge tag-${chosen.tag.toLowerCase().replace(/\s+/g, '-')}">${chosen.tag}</span>
             `;
             document.getElementById('randomModal').classList.add('active');
         }
@@ -1284,9 +1306,9 @@
             tagSelect.innerHTML = '';
 
             let tagOptions = [];
-            if (category === 'game') tagOptions = ['JUGANDO', 'COMPLETADOS', 'ONLINE', 'PENDIENTES', 'ABANDONADOS'];
-            if (category === 'movie') tagOptions = ['VISTOS', 'PENDIENTES'];
-            if (category === 'anime') tagOptions = ['VIENDO', 'COMPLETADOS', 'PENDIENTES'];
+            if (category === 'game') tagOptions = ['JUGANDO', 'COMPLETADOS', 'ONLINE', 'EN PAUSA', 'PENDIENTES', 'ABANDONADOS'];
+            if (category === 'movie') tagOptions = ['VISTOS', 'EN PAUSA', 'PENDIENTES'];
+            if (category === 'anime') tagOptions = ['VIENDO', 'COMPLETADOS', 'EN PAUSA', 'PENDIENTES'];
 
             tagOptions.forEach(tag => {
                 const opt = document.createElement('option');
