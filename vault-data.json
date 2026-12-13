@@ -1,6 +1,14 @@
 {
   "games": [
     {
+      "id": "1797167497626",
+      "title": "Fortnite",
+      "platform": "PS4, PC",
+      "img": "https://i1.sndcdn.com/artworks-913VziDHUbABSkMM-TizLuA-t500x500.jpg",
+      "tag": "JUGANDO",
+      "rating": null
+    },
+    {
       "id": "1797167444567",
       "title": "Pokémon Emerald Rogue",
       "platform": "Switch (ROM)",
