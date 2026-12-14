@@ -182,6 +182,19 @@
   "collection": [],
   "mangaSeries": [
     {
+      "id": "1797269299235",
+      "title": "Witch Hat Atelier (Edición Grimorio)",
+      "publisher": "Milkyway Ediciones",
+      "totalVolumes": 5,
+      "volumes": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
       "id": "1797269042391",
       "title": "Bibliomania",
       "publisher": "Kibook Ediciones",
