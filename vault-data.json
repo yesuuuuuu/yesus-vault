@@ -179,6 +179,24 @@
   ],
   "movies": [],
   "anime": [],
+  "collection": [],
+  "mangaSeries": [
+    {
+      "id": "1797268280014",
+      "title": "Neon Genesis Evangelion: Edición Coleccionista",
+      "publisher": "Norma Editorial",
+      "totalVolumes": 7,
+      "volumes": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
   "hof": [
     {
       "id": "1796755666065",
