@@ -182,6 +182,27 @@
   "collection": [],
   "mangaSeries": [
     {
+      "id": "1797268415719",
+      "title": "Houseki no Kuni",
+      "publisher": "Kodansha Comics",
+      "totalVolumes": 13,
+      "volumes": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
       "id": "1797268280014",
       "title": "Neon Genesis Evangelion: Edición Coleccionista",
       "publisher": "Norma Editorial",
