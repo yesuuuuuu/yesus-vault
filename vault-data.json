@@ -182,6 +182,17 @@
   "collection": [],
   "mangaSeries": [
     {
+      "id": "1797270032880",
+      "title": "JJBA Spin Off: Thus Spoke Rohan Kishibe",
+      "publisher": "Ivrea",
+      "totalVolumes": 3,
+      "volumes": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
       "id": "1797269966957",
       "title": "JJBA Spin Off: Under Execution, Under Jailbreak",
       "publisher": "Ivrea",
