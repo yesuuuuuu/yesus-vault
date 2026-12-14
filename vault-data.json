@@ -182,6 +182,18 @@
   "collection": [],
   "mangaSeries": [
     {
+      "id": "1797269523741",
+      "title": "JJBA: Battle Tendency",
+      "publisher": "Ivrea",
+      "totalVolumes": 4,
+      "volumes": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
       "id": "1797269421300",
       "title": "JJBA: Phantom Blood",
       "publisher": "Ivrea",
