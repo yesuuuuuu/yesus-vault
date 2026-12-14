@@ -372,6 +372,290 @@
         .social-icon { font-size: 1.2rem; color: var(--violet); transition: color 0.2s; }
         .social-link-item:hover .social-icon { color: var(--ember); }
 
+
+        /* ============ Menú 3 + 2 centrado ============ */
+        .menu-grid-3-2 {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 1.2rem;
+        }
+        .menu-grid-3-2 .menu-card {
+            flex: 0 1 calc(33.333% - 0.85rem);
+            min-width: 240px;
+        }
+        @media (max-width: 900px) {
+            .menu-grid-3-2 .menu-card {
+                flex: 0 1 calc(50% - 0.6rem);
+            }
+        }
+        @media (max-width: 560px) {
+            .menu-grid-3-2 .menu-card {
+                flex: 1 1 100%;
+            }
+        }
+
+        /* ============ Colección & Manga Fan Effect ============ */
+        .accordion-section[data-tag="FIGURAS"] .accordion-title { color: var(--ember); }
+        .accordion-section[data-tag="MANGA"] .accordion-title { color: var(--violet); }
+        .accordion-section[data-tag="EDICIONES"] .accordion-title { color: var(--peach); }
+        .accordion-section[data-tag="MERCH"] .accordion-title { color: var(--tag-jugando); }
+
+        .tag-figuras { color: var(--ember); background: color-mix(in srgb, var(--ember) 16%, transparent); }
+        .tag-manga { color: var(--violet); background: color-mix(in srgb, var(--violet) 16%, transparent); }
+        .tag-ediciones { color: var(--peach); background: color-mix(in srgb, var(--peach) 16%, transparent); }
+        .tag-merch { color: var(--tag-jugando); background: color-mix(in srgb, var(--tag-jugando) 16%, transparent); }
+
+        .manga-series-card {
+            background: var(--bg-soft);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            overflow: visible;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.28s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .manga-series-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--ember);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+            z-index: 15;
+        }
+        .manga-series-card:hover .game-card-actions { opacity: 1; }
+
+        /* Portada 1 en proporción 2:3 y volúmenes 2 y 3 asomando por detrás a cada lado */
+        .manga-cover-stage {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            position: relative;
+            background: var(--surface-2);
+            border-radius: 13px 13px 0 0;
+            overflow: visible;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .manga-main-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 13px 13px 0 0;
+            position: relative;
+            z-index: 2;
+            opacity: 1;
+            transition: transform 0.3s ease;
+        }
+        .manga-series-card:hover .manga-main-cover {
+            opacity: 1;
+            transform: scale(0.95);
+        }
+
+        .manga-fan-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .fan-vol {
+            position: absolute;
+            top: 52%;
+            width: 66%;
+            aspect-ratio: 2 / 3;
+            border-radius: 8px;
+            border: 1.5px solid rgba(242, 184, 102, 0.55);
+            background: var(--surface);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.65);
+            overflow: hidden;
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, border-color 0.25s;
+        }
+        .fan-vol img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .fan-vol-empty {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(155deg, #1b152b, #110d1c);
+            color: var(--ink-soft);
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+        body.light-mode .fan-vol-empty {
+            background: linear-gradient(155deg, #dfd7f2, #cdc2e8);
+            color: var(--ink-2);
+        }
+
+        /* Vol. 2 asoma por detrás hacia la derecha */
+        .fan-vol-2 {
+            right: -12%;
+            transform: translate(-22%, -48%) rotate(0deg) scale(0.8);
+        }
+        .manga-series-card:hover .fan-vol-2 {
+            opacity: 1;
+            transform: translate(16%, -48%) rotate(9deg) scale(0.92);
+        }
+
+        /* Vol. 3 asoma por detrás hacia la izquierda */
+        .fan-vol-3 {
+            left: -12%;
+            transform: translate(22%, -48%) rotate(0deg) scale(0.8);
+        }
+        .manga-series-card:hover .fan-vol-3 {
+            opacity: 1;
+            transform: translate(-16%, -48%) rotate(-9deg) scale(0.92);
+        }
+
+        @media (max-width: 850px) {
+            .manga-series-card:hover .fan-vol-2 {
+                transform: translate(8%, -48%) rotate(8deg) scale(0.88);
+            }
+            .manga-series-card:hover .fan-vol-3 {
+                transform: translate(-8%, -48%) rotate(-8deg) scale(0.88);
+            }
+        }
+
+        .manga-progress-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--ember);
+            background: rgba(242, 184, 102, 0.12);
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            align-self: flex-start;
+        }
+
+        /* Modal grande de volúmenes de manga */
+        .modal-content.modal-wide {
+            max-width: 880px;
+        }
+        .manga-volumes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        .manga-vol-slot {
+            aspect-ratio: 2 / 3;
+            border-radius: 12px;
+            border: 1.5px dashed var(--line);
+            background: var(--bg-soft);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+        .manga-vol-slot.has-cover {
+            border-style: solid;
+            border-color: var(--violet);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+        }
+        .manga-vol-slot:hover {
+            border-color: var(--ember);
+            transform: translateY(-3px);
+        }
+        .manga-vol-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .vol-number-badge {
+            position: absolute;
+            top: 7px;
+            left: 7px;
+            background: rgba(18, 13, 31, 0.85);
+            color: var(--ember);
+            border: 1px solid rgba(242, 184, 102, 0.4);
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.12rem 0.5rem;
+            border-radius: 999px;
+            z-index: 2;
+        }
+        .vol-empty-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.6rem;
+            text-align: center;
+        }
+        .vol-add-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--surface-2);
+            border: 1px solid var(--violet);
+            color: var(--ink);
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .vol-add-btn:hover {
+            background: var(--violet-strong);
+            color: #fff;
+            transform: scale(1.08);
+        }
+        .vol-search-btn {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--ink-soft);
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .vol-search-btn:hover {
+            border-color: var(--ember);
+            color: var(--ember);
+        }
+        .vol-filled-actions {
+            position: absolute;
+            bottom: 7px;
+            right: 7px;
+            display: flex;
+            gap: 4px;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 2;
+        }
+        .manga-vol-slot:hover .vol-filled-actions {
+            opacity: 1;
+        }
+        @media (hover: none) {
+            .vol-filled-actions { opacity: 1; }
+        }
+
         /* ============ Responsive ============ */
         @media (max-width: 900px) { .menu-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 768px) { .page-wrapper { padding: 1.4rem 1rem; } }
@@ -431,7 +715,7 @@
 
         <!-- SECCIÓN MENÚ PRINCIPAL -->
         <section id="mainMenu" class="view-section active">
-            <section class="stats-dashboard">
+            <section class="stats-dashboard" style="grid-template-columns: repeat(4, 1fr); max-width: 980px;">
                 <div class="stat-card">
                     <div class="stat-icon"><i class="fa-solid fa-gamepad"></i></div>
                     <div class="stat-info">
@@ -453,6 +737,13 @@
                         <span class="stat-label">Animes</span>
                     </div>
                 </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-box-open"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statCollectionCount">0</span>
+                        <span class="stat-label">Colección</span>
+                    </div>
+                </div>
             </section>
 
             <div class="quote-container">
@@ -470,7 +761,7 @@
                 </div>
             </div>
 
-            <main class="menu-grid">
+            <main class="menu-grid-3-2">
                 <div class="menu-card" onclick="playVaultSound(); showView('gamesList')">
                     <i class="fa-solid fa-gamepad"></i>
                     <span class="menu-card-title">Videojuegos</span>
@@ -482,6 +773,10 @@
                 <div class="menu-card" onclick="playVaultSound(); showView('animeList')">
                     <i class="fa-solid fa-tv"></i>
                     <span class="menu-card-title">Anime</span>
+                </div>
+                <div class="menu-card" onclick="playVaultSound(); showView('collectionList')">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span class="menu-card-title">Colección</span>
                 </div>
                 <div class="menu-card" onclick="playVaultSound(); showView('artGallery')">
                     <i class="fa-solid fa-palette"></i>
@@ -639,6 +934,43 @@
             <div class="sections-container" id="animeAccordionContainer"></div>
         </section>
 
+        <!-- SECCIÓN COLECCIÓN FÍSICA -->
+        <section id="collectionList" class="view-section">
+            <div class="list-header-row">
+                <h2 class="list-header-title">
+                    <i class="fa-solid fa-box-open" style="color: var(--ember);"></i>
+                    COLECCIÓN FÍSICA
+                </h2>
+                <div class="header-actions-group">
+                    <button class="btn-randomizer admin-only" onclick="playVaultSound(); openMangaSeriesModal()">
+                        <i class="fa-solid fa-book-open"></i> AÑADIR SERIE MANGA
+                    </button>
+                    <button class="btn-add admin-only" onclick="playVaultSound(); openModal('collection')">
+                        <i class="fa-solid fa-plus"></i> AÑADIR ARTÍCULO
+                    </button>
+                </div>
+            </div>
+            <div class="search-filter-bar">
+                <div class="search-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="collectionSearch" class="search-control" placeholder="Buscar figura, manga, editorial o franquicia..." oninput="renderCollection()">
+                </div>
+                <select id="collectionFilter" class="filter-select" onchange="renderCollection()">
+                    <option value="ALL">Todas las categorías</option>
+                    <option value="FIGURAS">Figuras</option>
+                    <option value="MANGA">Manga / Libros</option>
+                    <option value="EDICIONES">Ediciones Coleccionista</option>
+                    <option value="MERCH">Merch</option>
+                </select>
+                <select id="collectionSort" class="filter-select" onchange="renderCollection()">
+                    <option value="ALPHA_ASC" selected>Título: A - Z</option>
+                    <option value="DEFAULT">Orden: Más recientes</option>
+                    <option value="ALPHA_DESC">Título: Z - A</option>
+                </select>
+            </div>
+            <div class="sections-container" id="collectionAccordionContainer"></div>
+        </section>
+
         <!-- SECCIÓN GALERÍA DE ARTE -->
         <section id="artGallery" class="view-section">
             <div class="list-header-row">
@@ -650,7 +982,7 @@
             <div class="art-gallery-placeholder">
                 <i class="fa-solid fa-palette"></i>
                 <h3>SANTUARIO DE ARTE</h3>
-                <p>Este espacio está reservado para albergar tus ilustraciones y figuras.</p>
+                <p>Este espacio está reservado para albergar tus ilustraciones, fanarts y capturas favoritas.</p>
             </div>
         </section>
 
@@ -676,6 +1008,70 @@
                     <i class="fa-brands fa-spotify social-icon"></i><span>Yesu</span>
                 </a>
             </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear/Editar Serie de Manga -->
+    <div class="modal-overlay" id="mangaSeriesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="mangaSeriesModalTitle">AÑADIR SERIE DE MANGA</h3>
+                <button class="modal-close" onclick="playVaultSound(); closeMangaSeriesModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="mangaSeriesForm" onsubmit="handleMangaSeriesSubmit(event)">
+                <input type="hidden" id="mangaSeriesId">
+                <div class="form-group">
+                    <label for="mangaTitleInput">NOMBRE DE LA SERIE / EDICIÓN *</label>
+                    <input type="text" id="mangaTitleInput" class="form-control" placeholder="Ej: Steel Ball Run" required>
+                </div>
+                <div class="form-group">
+                    <label for="mangaPublisherInput">EDITORIAL *</label>
+                    <input type="text" id="mangaPublisherInput" class="form-control" placeholder="Ej: Ivrea, Norma Editorial, Milky Way..." required>
+                </div>
+                <div class="form-group">
+                    <label for="mangaTotalVolsInput">NÚMERO DE VOLÚMENES TOTALES *</label>
+                    <input type="number" id="mangaTotalVolsInput" class="form-control" min="1" max="200" placeholder="Ej: 16" required>
+                </div>
+                <button type="submit" class="btn-submit" onclick="playVaultSound()">GUARDAR COLECCIÓN</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Ventana Superpuesta de Volúmenes de Manga -->
+    <div class="modal-overlay" id="mangaVolumesModal">
+        <div class="modal-content modal-wide">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title" id="volumesModalTitle">SERIE MANGA</h3>
+                    <p id="volumesModalSubtitle" style="color: var(--ink-soft); font-size: 0.85rem; margin-top: 0.2rem;"></p>
+                </div>
+                <button class="modal-close" onclick="playVaultSound(); closeMangaVolumesModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="manga-volumes-grid" id="mangaVolumesGrid"></div>
+        </div>
+    </div>
+
+    <!-- Modal Añadir/Editar Portada de un Volumen -->
+    <div class="modal-overlay" id="volumeCoverModal" style="z-index: 120;">
+        <div class="modal-content" style="max-width: 440px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="volumeCoverModalTitle">PORTADA VOLUMEN</h3>
+                <button class="modal-close" onclick="playVaultSound(); closeVolumeCoverModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleVolumeCoverSubmit(event)">
+                <input type="hidden" id="volSeriesIdInput">
+                <input type="hidden" id="volIndexInput">
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 0.4rem;">
+                        <label for="volCoverUrlInput" style="margin-bottom: 0;">URL DE PORTADA *</label>
+                        <button type="button" onclick="playVaultSound(); searchCurrentVolumeInNewTab()" style="background: var(--surface-2); border: 1px solid var(--ember); color: var(--ink); font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
+                            <i class="fa-solid fa-magnifying-glass"></i> BUSCAR PORTADA
+                        </button>
+                    </div>
+                    <input type="url" id="volCoverUrlInput" class="form-control" placeholder="https://..." required>
+                </div>
+                <button type="submit" class="btn-submit" onclick="playVaultSound()">GUARDAR PORTADA</button>
+            </form>
         </div>
     </div>
 
@@ -843,11 +1239,15 @@
         const initialGames = [];
         const initialMovies = [];
         const initialAnime = [];
+        const initialCollection = [];
+        const initialMangaSeries = [];
         const initialHof = [];
 
         let games = initialGames;
         let movies = initialMovies;
         let anime = initialAnime;
+        let collection = initialCollection;
+        let mangaSeries = initialMangaSeries;
         let hof = initialHof;
         let currentFileSha = null;
 
@@ -880,6 +1280,8 @@
                     games = content.games || [];
                     movies = content.movies || [];
                     anime = content.anime || [];
+                    collection = content.collection || [];
+                    mangaSeries = content.mangaSeries || [];
                     hof = content.hof || [];
 
                     const token = localStorage.getItem('yesus_vault_gh_token');
@@ -908,6 +1310,8 @@
             games = JSON.parse(localStorage.getItem('yesus_vault_games')) || initialGames;
             movies = JSON.parse(localStorage.getItem('yesus_vault_movies')) || initialMovies;
             anime = JSON.parse(localStorage.getItem('yesus_vault_anime')) || initialAnime;
+            collection = JSON.parse(localStorage.getItem('yesus_vault_collection')) || initialCollection;
+            mangaSeries = JSON.parse(localStorage.getItem('yesus_vault_manga_series')) || initialMangaSeries;
             hof = JSON.parse(localStorage.getItem('yesus_vault_hof')) || initialHof;
             updateDashboardStats();
             renderActiveView();
@@ -920,7 +1324,7 @@
 
             if (!repo || !token) return;
 
-            const vaultData = { games, movies, anime, hof };
+            const vaultData = { games, movies, anime, collection, mangaSeries, hof };
             const jsonString = JSON.stringify(vaultData, null, 2);
             const encodedContent = btoa(unescape(encodeURIComponent(jsonString)));
 
@@ -952,6 +1356,8 @@
             localStorage.setItem('yesus_vault_games', JSON.stringify(games));
             localStorage.setItem('yesus_vault_movies', JSON.stringify(movies));
             localStorage.setItem('yesus_vault_anime', JSON.stringify(anime));
+            localStorage.setItem('yesus_vault_collection', JSON.stringify(collection));
+            localStorage.setItem('yesus_vault_manga_series', JSON.stringify(mangaSeries));
             localStorage.setItem('yesus_vault_hof', JSON.stringify(hof));
         }
 
@@ -992,16 +1398,25 @@
             localStorage.setItem('yesus_vault_theme', isLight ? 'light' : 'dark');
         }
 
+        function getOwnedMangaVolumesCount() {
+            return mangaSeries.reduce((total, series) => {
+                const vols = Array.isArray(series.volumes) ? series.volumes : [];
+                return total + vols.filter(v => v && v.trim() !== '').length;
+            }, 0);
+        }
+
         function updateDashboardStats() {
             document.getElementById('statGamesCount').innerText = games.length;
             document.getElementById('statMoviesCount').innerText = movies.length;
             document.getElementById('statAnimeCount').innerText = anime.length;
+            document.getElementById('statCollectionCount').innerText = collection.length + getOwnedMangaVolumesCount();
         }
 
         function renderActiveView() {
             if (document.getElementById('gamesList').classList.contains('active')) renderGames();
             if (document.getElementById('moviesList').classList.contains('active')) renderMovies();
             if (document.getElementById('animeList').classList.contains('active')) renderAnime();
+            if (document.getElementById('collectionList').classList.contains('active')) renderCollection();
             if (document.getElementById('hallOfFame').classList.contains('active')) renderHof();
         }
 
@@ -1011,7 +1426,12 @@
 
             const topNav = document.getElementById('topNav');
             topNav.style.display = viewId === 'mainMenu' ? 'none' : 'block';
-            const listContainers = { gamesList: 'gamesAccordionContainer', moviesList: 'moviesAccordionContainer', animeList: 'animeAccordionContainer' };
+            const listContainers = {
+                gamesList: 'gamesAccordionContainer',
+                moviesList: 'moviesAccordionContainer',
+                animeList: 'animeAccordionContainer',
+                collectionList: 'collectionAccordionContainer'
+            };
             if (listContainers[viewId]) openAccordions[listContainers[viewId]] = new Set();
             renderActiveView();
             updateDashboardStats();
@@ -1116,6 +1536,7 @@
             if (category === 'game') type = 'Videojuego';
             if (category === 'movie') type = 'Película / Serie';
             if (category === 'anime') type = 'Anime';
+            if (category === 'collection') type = document.getElementById('itemSubtextInput').value.trim() || 'Colección';
 
             const quoteText = rating ? `Puntuación personal: ${rating}/10` : '';
             hof.unshift({ id: Date.now().toString(), title, type, img, quote: quoteText });
@@ -1210,6 +1631,307 @@
             ], 'anime');
         }
 
+        function renderCollection() {
+            const container = document.getElementById('collectionAccordionContainer');
+            const searchVal = document.getElementById('collectionSearch').value.toLowerCase();
+            const filterVal = document.getElementById('collectionFilter').value;
+            const sortVal = document.getElementById('collectionSort').value;
+
+            const openSet = openAccordions['collectionAccordionContainer'] || (openAccordions['collectionAccordionContainer'] = new Set());
+            container.innerHTML = '';
+
+            const sortedItems = sortItemsList(collection, sortVal);
+            const sortedSeries = sortItemsList(mangaSeries, sortVal);
+
+            const sections = [
+                { key: 'FIGURAS', label: 'FIGURAS' },
+                { key: 'MANGA', label: 'MANGA / LIBROS' },
+                { key: 'EDICIONES', label: 'EDICIONES COLECCIONISTA' },
+                { key: 'MERCH', label: 'MERCH' }
+            ];
+
+            sections.forEach(section => {
+                if (filterVal !== 'ALL' && section.key !== filterVal) return;
+
+                if (section.key === 'MANGA') {
+                    const filteredSeries = sortedSeries.filter(s =>
+                        s.title.toLowerCase().includes(searchVal) ||
+                        (s.publisher && s.publisher.toLowerCase().includes(searchVal))
+                    );
+
+                    const sectionEl = document.createElement('div');
+                    const isOpen = openSet.has('MANGA') || (searchVal !== '' && filteredSeries.length > 0);
+                    sectionEl.className = 'accordion-section' + (isOpen ? ' active' : '');
+                    sectionEl.setAttribute('data-tag', 'MANGA');
+
+                    sectionEl.innerHTML = `
+                        <div class="accordion-header" onclick="playVaultSound(); toggleAccordion(this)">
+                            <div class="accordion-title-wrap">
+                                <span class="accordion-title">${section.label}</span>
+                                <span class="accordion-count">${filteredSeries.length}</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-body">
+                            <div class="accordion-content">
+                                ${filteredSeries.length > 0
+                                    ? `<div class="games-grid">
+                                        ${filteredSeries.map(series => createMangaSeriesCardHTML(series)).join('')}
+                                       </div>`
+                                    : `<p class="empty-section-msg">No hay colecciones de manga registradas.</p>`
+                                }
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(sectionEl);
+                    return;
+                }
+
+                const sectionItems = sortedItems.filter(item => {
+                    const matchesTag = item.tag === section.key;
+                    const matchesSearch = item.title.toLowerCase().includes(searchVal) || (item.platform && item.platform.toLowerCase().includes(searchVal));
+                    return matchesTag && matchesSearch;
+                });
+
+                const sectionEl = document.createElement('div');
+                const isOpen = openSet.has(section.key) || (searchVal !== '' && sectionItems.length > 0);
+                sectionEl.className = 'accordion-section' + (isOpen ? ' active' : '');
+                sectionEl.setAttribute('data-tag', section.key);
+
+                sectionEl.innerHTML = `
+                    <div class="accordion-header" onclick="playVaultSound(); toggleAccordion(this)">
+                        <div class="accordion-title-wrap">
+                            <span class="accordion-title">${section.label}</span>
+                            <span class="accordion-count">${sectionItems.length}</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            ${sectionItems.length > 0
+                                ? `<div class="games-grid">
+                                    ${sectionItems.map(item => createCardHTML(item, 'collection')).join('')}
+                                   </div>`
+                                : `<p class="empty-section-msg">No se encontraron artículos.</p>`
+                            }
+                        </div>
+                    </div>
+                `;
+                container.appendChild(sectionEl);
+            });
+        }
+
+        function createMangaSeriesCardHTML(series) {
+            const vols = Array.isArray(series.volumes) ? series.volumes : [];
+            const ownedCount = vols.filter(v => v && v.trim() !== '').length;
+            const total = parseInt(series.totalVolumes, 10) || vols.length || 1;
+            const coverImg = (vols[0] && vols[0].trim() !== '') ? vols[0] : (vols.find(v => v && v.trim() !== '') || '');
+
+            const renderFanVol = (idx, posClass) => {
+                if (idx >= total) return '';
+                const url = vols[idx] && vols[idx].trim() !== '' ? vols[idx] : '';
+                if (url) {
+                    return `<div class="fan-vol ${posClass}"><img src="${url}" alt="Vol. ${idx + 1}" onerror="this.parentElement.innerHTML='<div class=\'fan-vol-empty\'><span>#${idx + 1}</span></div>'"></div>`;
+                }
+                return `<div class="fan-vol ${posClass}"><div class="fan-vol-empty"><span>#${idx + 1}</span></div></div>`;
+            };
+
+            return `
+                <div class="manga-series-card" onclick="playVaultSound(); openMangaVolumesModal('${series.id}')">
+                    <div class="manga-cover-stage">
+                        ${coverImg
+                            ? `<img src="${coverImg}" alt="${series.title}" class="manga-main-cover" onerror="this.style.display='none'">`
+                            : `<div style="display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--ink-soft);">
+                                <i class="fa-solid fa-book-open" style="font-size:2rem; color:var(--violet);"></i>
+                                <span style="font-size:0.72rem; font-weight:700;">SIN PORTADAS</span>
+                               </div>`
+                        }
+                        <div class="manga-fan-overlay">
+                            ${renderFanVol(2, 'fan-vol-3')}
+                            ${renderFanVol(1, 'fan-vol-2')}
+                        </div>
+                        <div class="game-card-actions admin-only" onclick="event.stopPropagation()">
+                            <button class="card-action-btn" onclick="playVaultSound(); openMangaSeriesModal('${series.id}')" title="Editar serie"><i class="fa-solid fa-pen"></i></button>
+                            <button class="card-action-btn btn-delete" onclick="playVaultSound(); deleteMangaSeries('${series.id}')" title="Eliminar serie"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="game-details">
+                        <h3 class="game-title">${series.title}</h3>
+                        ${series.publisher ? `<div class="game-platform">${series.publisher}</div>` : ''}
+                        <span class="manga-progress-pill"><i class="fa-solid fa-layer-group"></i> ${ownedCount} / ${total} tomos</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openMangaSeriesModal(id = null) {
+            const modal = document.getElementById('mangaSeriesModal');
+            const form = document.getElementById('mangaSeriesForm');
+            const titleEl = document.getElementById('mangaSeriesModalTitle');
+
+            if (id) {
+                const s = mangaSeries.find(x => x.id === id);
+                if (s) {
+                    document.getElementById('mangaSeriesId').value = s.id;
+                    document.getElementById('mangaTitleInput').value = s.title;
+                    document.getElementById('mangaPublisherInput').value = s.publisher || '';
+                    document.getElementById('mangaTotalVolsInput').value = s.totalVolumes;
+                    titleEl.innerText = 'EDITAR SERIE DE MANGA';
+                }
+            } else {
+                form.reset();
+                document.getElementById('mangaSeriesId').value = '';
+                titleEl.innerText = 'AÑADIR SERIE DE MANGA';
+            }
+            modal.classList.add('active');
+        }
+
+        function closeMangaSeriesModal() {
+            document.getElementById('mangaSeriesModal').classList.remove('active');
+        }
+
+        function handleMangaSeriesSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('mangaSeriesId').value;
+            const title = document.getElementById('mangaTitleInput').value.trim();
+            const publisher = document.getElementById('mangaPublisherInput').value.trim();
+            const totalVolumes = Math.max(1, parseInt(document.getElementById('mangaTotalVolsInput').value, 10) || 1);
+
+            if (id) {
+                const idx = mangaSeries.findIndex(x => x.id === id);
+                if (idx !== -1) {
+                    const existingVols = Array.isArray(mangaSeries[idx].volumes) ? [...mangaSeries[idx].volumes] : [];
+                    const resizedVols = Array.from({ length: totalVolumes }, (_, i) => existingVols[i] || '');
+                    mangaSeries[idx] = { id, title, publisher, totalVolumes, volumes: resizedVols };
+                }
+            } else {
+                const volumes = Array.from({ length: totalVolumes }, () => '');
+                mangaSeries.unshift({ id: Date.now().toString(), title, publisher, totalVolumes, volumes });
+            }
+
+            syncVaultToGitHub();
+            renderCollection();
+            updateDashboardStats();
+            closeMangaSeriesModal();
+        }
+
+        function deleteMangaSeries(id) {
+            if (confirm('¿Eliminar esta colección de manga y todos sus volúmenes?')) {
+                mangaSeries = mangaSeries.filter(x => x.id !== id);
+                syncVaultToGitHub();
+                renderCollection();
+                updateDashboardStats();
+            }
+        }
+
+        function openMangaVolumesModal(seriesId) {
+            const series = mangaSeries.find(x => x.id === seriesId);
+            if (!series) return;
+
+            const total = parseInt(series.totalVolumes, 10) || 1;
+            if (!Array.isArray(series.volumes) || series.volumes.length !== total) {
+                const prev = Array.isArray(series.volumes) ? series.volumes : [];
+                series.volumes = Array.from({ length: total }, (_, i) => prev[i] || '');
+            }
+
+            const ownedCount = series.volumes.filter(v => v && v.trim() !== '').length;
+            document.getElementById('volumesModalTitle').innerText = series.title;
+            document.getElementById('volumesModalSubtitle').innerText = `${series.publisher} · ${ownedCount} de ${total} volúmenes en colección`;
+
+            const grid = document.getElementById('mangaVolumesGrid');
+            grid.innerHTML = series.volumes.map((coverUrl, idx) => {
+                const volNum = idx + 1;
+                const hasCover = coverUrl && coverUrl.trim() !== '';
+
+                if (hasCover) {
+                    return `
+                        <div class="manga-vol-slot has-cover">
+                            <span class="vol-number-badge">#${volNum}</span>
+                            <img src="${coverUrl}" alt="${series.title} Vol. ${volNum}" onerror="this.src='https://via.placeholder.com/300x450/241a3d/cdbff0?text=Vol.+${volNum}'">
+                            <div class="vol-filled-actions admin-only">
+                                <button class="card-action-btn" onclick="playVaultSound(); openVolumeCoverModal('${series.id}', ${idx})" title="Cambiar portada"><i class="fa-solid fa-pen"></i></button>
+                                <button class="card-action-btn btn-delete" onclick="playVaultSound(); clearVolumeCover('${series.id}', ${idx})" title="Quitar portada"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="manga-vol-slot">
+                        <span class="vol-number-badge">#${volNum}</span>
+                        <div class="vol-empty-controls">
+                            <button type="button" class="vol-add-btn admin-only" onclick="playVaultSound(); openVolumeCoverModal('${series.id}', ${idx})" title="Añadir portada del volumen ${volNum}">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <button type="button" class="vol-search-btn" onclick="playVaultSound(); searchMangaVolumeInNewTab('${series.id}', ${volNum})" title="Buscar portada en Google">
+                                <i class="fa-solid fa-magnifying-glass"></i> Buscar
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('mangaVolumesModal').classList.add('active');
+        }
+
+        function closeMangaVolumesModal() {
+            document.getElementById('mangaVolumesModal').classList.remove('active');
+        }
+
+        function searchMangaVolumeInNewTab(seriesId, volNum) {
+            const series = mangaSeries.find(x => x.id === seriesId);
+            if (!series) return;
+            const rawQuery = `${series.title} ${series.publisher} ${volNum}`.trim();
+            window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(rawQuery)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function openVolumeCoverModal(seriesId, volIndex) {
+            const series = mangaSeries.find(x => x.id === seriesId);
+            if (!series) return;
+            document.getElementById('volSeriesIdInput').value = seriesId;
+            document.getElementById('volIndexInput').value = volIndex;
+            document.getElementById('volumeCoverModalTitle').innerText = `${series.title} · VOL. ${volIndex + 1}`;
+            document.getElementById('volCoverUrlInput').value = (series.volumes && series.volumes[volIndex]) || '';
+            document.getElementById('volumeCoverModal').classList.add('active');
+        }
+
+        function closeVolumeCoverModal() {
+            document.getElementById('volumeCoverModal').classList.remove('active');
+        }
+
+        function searchCurrentVolumeInNewTab() {
+            const seriesId = document.getElementById('volSeriesIdInput').value;
+            const volNum = parseInt(document.getElementById('volIndexInput').value, 10) + 1;
+            searchMangaVolumeInNewTab(seriesId, volNum);
+        }
+
+        function handleVolumeCoverSubmit(e) {
+            e.preventDefault();
+            const seriesId = document.getElementById('volSeriesIdInput').value;
+            const volIndex = parseInt(document.getElementById('volIndexInput').value, 10);
+            const url = document.getElementById('volCoverUrlInput').value.trim();
+
+            const series = mangaSeries.find(x => x.id === seriesId);
+            if (!series) return;
+
+            series.volumes[volIndex] = url;
+            syncVaultToGitHub();
+            renderCollection();
+            updateDashboardStats();
+            closeVolumeCoverModal();
+            openMangaVolumesModal(seriesId);
+        }
+
+        function clearVolumeCover(seriesId, volIndex) {
+            const series = mangaSeries.find(x => x.id === seriesId);
+            if (!series) return;
+            series.volumes[volIndex] = '';
+            syncVaultToGitHub();
+            renderCollection();
+            updateDashboardStats();
+            openMangaVolumesModal(seriesId);
+        }
+
         function toggleAccordion(headerEl) {
             const section = headerEl.parentElement;
             const isOpen = section.classList.toggle('active');
@@ -1261,7 +1983,7 @@
         function closeBackupModal() { document.getElementById('backupModal').classList.remove('active'); }
 
         function exportVaultData() {
-            const vaultData = { games, movies, anime, hof };
+            const vaultData = { games, movies, anime, collection, mangaSeries, hof };
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(vaultData, null, 2));
             const downloadAnchor = document.createElement('a');
             downloadAnchor.setAttribute("href", dataStr);
@@ -1283,6 +2005,8 @@
                         games = parsed.games;
                         movies = parsed.movies;
                         anime = parsed.anime;
+                        collection = parsed.collection || [];
+                        mangaSeries = parsed.mangaSeries || [];
                         if (parsed.hof) hof = parsed.hof;
 
                         syncVaultToGitHub();
@@ -1301,23 +2025,32 @@
             const titleEl = document.getElementById('modalTitle');
             const tagSelect = document.getElementById('itemTagSelect');
             const crownWrap = document.getElementById('crownButtonWrap');
+            const subtextLabel = document.getElementById('subtextLabel');
+            const subtextInput = document.getElementById('itemSubtextInput');
+            const ratingGroup = document.getElementById('itemRatingInput').parentElement;
             
             document.getElementById('itemCategory').value = category;
             tagSelect.innerHTML = '';
+
+            const isCollection = category === 'collection';
+            subtextLabel.innerText = isCollection ? 'FABRICANTE / FRANQUICIA' : 'FORMATO / PLATAFORMA';
+            subtextInput.placeholder = isCollection ? "Ej: Banpresto Mometria · JoJo's" : 'Ej: Película, Serie, PC, Switch';
+            ratingGroup.style.display = isCollection ? 'none' : 'block';
 
             let tagOptions = [];
             if (category === 'game') tagOptions = ['JUGANDO', 'COMPLETADOS', 'ONLINE', 'EN PAUSA', 'PENDIENTES', 'ABANDONADOS'];
             if (category === 'movie') tagOptions = ['VISTOS', 'EN PAUSA', 'PENDIENTES'];
             if (category === 'anime') tagOptions = ['VIENDO', 'COMPLETADOS', 'EN PAUSA', 'PENDIENTES'];
+            if (category === 'collection') tagOptions = ['FIGURAS', 'EDICIONES', 'MERCH'];
 
             tagOptions.forEach(tag => {
                 const opt = document.createElement('option');
                 opt.value = tag;
-                opt.innerText = tag;
+                opt.innerText = tag === 'EDICIONES' ? 'EDICIONES COLECCIONISTA' : tag;
                 tagSelect.appendChild(opt);
             });
 
-            let currentList = category === 'game' ? games : (category === 'movie' ? movies : anime);
+            let currentList = category === 'game' ? games : (category === 'movie' ? movies : (category === 'anime' ? anime : collection));
 
             if (id) {
                 const item = currentList.find(x => x.id === id);
@@ -1334,7 +2067,7 @@
             } else {
                 form.reset();
                 document.getElementById('itemId').value = '';
-                titleEl.innerText = 'AÑADIR A ' + category.toUpperCase();
+                titleEl.innerText = isCollection ? 'AÑADIR A COLECCIÓN' : 'AÑADIR A ' + category.toUpperCase();
                 crownWrap.style.display = 'none';
             }
 
@@ -1349,7 +2082,7 @@
                 document.getElementById('itemTitleInput').focus();
                 return;
             }
-            const extra = category === 'game' ? ' game cover' : (category === 'movie' ? ' poster' : ' anime poster');
+            const extra = category === 'game' ? ' game cover' : (category === 'movie' ? ' poster' : (category === 'anime' ? ' anime poster' : ''));
             const query = encodeURIComponent(title + extra);
             window.open(`https://www.google.com/search?tbm=isch&q=${query}`, '_blank', 'noopener,noreferrer');
         }
@@ -1365,9 +2098,9 @@
             const img = document.getElementById('itemImgInput').value.trim();
             const tag = document.getElementById('itemTagSelect').value;
             const ratingInput = document.getElementById('itemRatingInput').value;
-            const rating = ratingInput !== '' ? ratingInput : null;
+            const rating = (category !== 'collection' && ratingInput !== '') ? ratingInput : null;
 
-            let currentList = category === 'game' ? games : (category === 'movie' ? movies : anime);
+            let currentList = category === 'game' ? games : (category === 'movie' ? movies : (category === 'anime' ? anime : collection));
 
             if (id) {
                 const index = currentList.findIndex(x => x.id === id);
@@ -1387,6 +2120,7 @@
                 if (category === 'game') games = games.filter(g => g.id !== id);
                 if (category === 'movie') movies = movies.filter(m => m.id !== id);
                 if (category === 'anime') anime = anime.filter(a => a.id !== id);
+                if (category === 'collection') collection = collection.filter(c => c.id !== id);
                 syncVaultToGitHub();
                 renderActiveView();
                 updateDashboardStats();
