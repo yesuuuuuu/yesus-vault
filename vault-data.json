@@ -182,6 +182,24 @@
   "collection": [],
   "mangaSeries": [
     {
+      "id": "1797269598777",
+      "title": "JJBA Pt3: Stardust Crusaders",
+      "publisher": "Ivrea",
+      "totalVolumes": 10,
+      "volumes": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
       "id": "1797269523741",
       "title": "JJBA Pt2: Battle Tendency",
       "publisher": "Ivrea",
