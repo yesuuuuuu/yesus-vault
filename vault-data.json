@@ -182,6 +182,16 @@
   "collection": [],
   "mangaSeries": [
     {
+      "id": "1797274877912",
+      "title": "Frieren: Premium Postcard Book",
+      "publisher": "Shogakukan",
+      "totalVolumes": 2,
+      "volumes": [
+        "",
+        ""
+      ]
+    },
+    {
       "id": "1797274776766",
       "title": "Frieren: Fanfare for Frieren",
       "publisher": "Norma Editorial",
