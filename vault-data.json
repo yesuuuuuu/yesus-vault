@@ -182,6 +182,19 @@
   "collection": [],
   "mangaSeries": [
     {
+      "id": "1797270432071",
+      "title": "Hellsing (Edición Coleccionista)",
+      "publisher": "Norma Editorial",
+      "totalVolumes": 5,
+      "volumes": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
       "id": "1797270332839",
       "title": "JJBA Pt6: Stone Ocean",
       "publisher": "Ivrea",
