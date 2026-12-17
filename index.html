@@ -268,6 +268,43 @@
         }
         .game-card:hover { transform: translateY(-4px); border-color: var(--violet); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3); }
         .game-img-wrap { width: 100%; aspect-ratio: 1 / 1; position: relative; background: var(--surface-2); overflow: hidden; }
+
+        /* ============ Subgrupos de plataforma en Videojuegos ============ */
+        .platform-subgroups {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+        .platform-subgroup-header {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid rgba(167, 139, 250, 0.22);
+        }
+        .platform-subgroup-title {
+            font-family: var(--font-display);
+            font-size: 0.98rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--ink-2);
+        }
+        .platform-subgroup-count {
+            background: rgba(167, 139, 250, 0.12);
+            color: var(--ink-soft);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.1rem 0.55rem;
+            border-radius: 999px;
+        }
+        .game-img-wrap[data-ratio="switch"] { aspect-ratio: 1 / 1.59; }
+        .game-img-wrap[data-ratio="gba"] { aspect-ratio: 1 / 1; }
+        .game-img-wrap[data-ratio="nds"] { aspect-ratio: 1.13 / 1; }
+        .game-img-wrap[data-ratio="ps3"] { aspect-ratio: 13 / 15; }
+        .game-img-wrap[data-ratio="ps4"] { aspect-ratio: 4 / 5; }
+        .game-img-wrap[data-ratio="default"] { aspect-ratio: 1 / 1; }
+
         .game-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
         .game-card:hover .game-img { transform: scale(1.05); }
 
@@ -959,8 +996,6 @@
                     <option value="ALL">Todas las categorías</option>
                     <option value="FIGURAS">Figuras</option>
                     <option value="MANGA">Manga / Libros</option>
-                    <option value="EDICIONES">Ediciones Coleccionista</option>
-                    <option value="MERCH">Merch</option>
                 </select>
                 <select id="collectionSort" class="filter-select" onchange="renderCollection()">
                     <option value="ALPHA_ASC" selected>Título: A - Z</option>
@@ -1030,7 +1065,7 @@
                 </div>
                 <div class="form-group">
                     <label for="mangaTotalVolsInput">NÚMERO DE VOLÚMENES TOTALES *</label>
-                    <input type="number" id="mangaTotalVolsInput" class="form-control" min="1" max="200" placeholder="Ej: 16" required>
+                    <input type="text" id="mangaTotalVolsInput" class="form-control" placeholder="Ej: 16 o ? (en publicación)" required>
                 </div>
                 <button type="submit" class="btn-submit" onclick="playVaultSound()">GUARDAR COLECCIÓN</button>
             </form>
@@ -1603,15 +1638,134 @@
             });
         }
 
+function normalizePlatformKey(platform) {
+            if (!platform || !platform.trim()) return 'SIN PLATAFORMA';
+            const raw = platform.trim();
+            const upper = raw.toUpperCase().replace(/\s+/g, ' ');
+            if (upper === 'SWITCH' || upper === 'NINTENDO SWITCH' || upper === 'SWITCH 2' || upper === 'NINTENDO SWITCH 2' || upper === 'NS2') {
+                return 'SWITCH / SWITCH 2';
+            }
+            if (upper === 'GBA' || upper === 'GAME BOY ADVANCE') {
+                return 'GBA';
+            }
+            if (upper === 'NDS' || upper === 'NINTENDO DS' || upper === 'N3DS' || upper === 'NEW 3DS' || upper === '3DS' || upper === 'NINTENDO 3DS') {
+                return 'NDS / N3DS';
+            }
+            if (upper === 'PS3' || upper === 'PLAYSTATION 3') {
+                return 'PS3';
+            }
+            if (upper === 'PS4' || upper === 'PLAYSTATION 4') {
+                return 'PS4';
+            }
+            return raw.toUpperCase();
+        }
+
+        function getPlatformRatioKey(normalizedPlatform) {
+            const p = normalizedPlatform.toUpperCase();
+            if (p === 'SWITCH / SWITCH 2') return 'switch';
+            if (p === 'GBA') return 'gba';
+            if (p === 'NDS / N3DS') return 'nds';
+            if (p === 'PS3') return 'ps3';
+            if (p === 'PS4') return 'ps4';
+            return 'default';
+        }
+
+        function getPlatformSortOrder(normalizedPlatform) {
+            const order = {
+                'SWITCH / SWITCH 2': 1,
+                'GBA': 2,
+                'NDS / N3DS': 3,
+                'PS3': 4,
+                'PS4': 5,
+                'SIN PLATAFORMA': 999
+            };
+            return order[normalizedPlatform] !== undefined ? order[normalizedPlatform] : 50;
+        }
+
         function renderGames() {
-            renderGenericAccordion('gamesAccordionContainer', games, 'gamesSearch', 'gamesFilter', 'gamesSort', [
+            const container = document.getElementById('gamesAccordionContainer');
+            const searchVal = document.getElementById('gamesSearch').value.toLowerCase();
+            const filterVal = document.getElementById('gamesFilter').value;
+            const sortVal = document.getElementById('gamesSort').value;
+
+            const openSet = openAccordions['gamesAccordionContainer'] || (openAccordions['gamesAccordionContainer'] = new Set());
+            container.innerHTML = '';
+            const sortedItems = sortItemsList(games, sortVal);
+
+            const tagConfig = [
                 { key: 'JUGANDO', label: 'JUGANDO' },
                 { key: 'COMPLETADOS', label: 'COMPLETADOS' },
                 { key: 'ONLINE', label: 'ONLINE' },
                 { key: 'EN PAUSA', label: 'EN PAUSA' },
                 { key: 'PENDIENTES', label: 'PENDIENTES' },
                 { key: 'ABANDONADOS', label: 'ABANDONADOS' }
-            ], 'game');
+            ];
+
+            tagConfig.forEach(section => {
+                if (filterVal !== 'ALL' && section.key !== filterVal) return;
+
+                const sectionItems = sortedItems.filter(item => {
+                    const matchesTag = item.tag === section.key;
+                    const matchesSearch = item.title.toLowerCase().includes(searchVal) || (item.platform && item.platform.toLowerCase().includes(searchVal));
+                    return matchesTag && matchesSearch;
+                });
+
+                const sectionEl = document.createElement('div');
+                const isOpen = openSet.has(section.key) || (searchVal !== '' && sectionItems.length > 0);
+                sectionEl.className = 'accordion-section' + (isOpen ? ' active' : '');
+                sectionEl.setAttribute('data-tag', section.key);
+
+                let bodyContentHTML = '';
+                if (sectionItems.length > 0) {
+                    const groupsMap = new Map();
+                    sectionItems.forEach(item => {
+                        const normKey = normalizePlatformKey(item.platform);
+                        if (!groupsMap.has(normKey)) groupsMap.set(normKey, []);
+                        groupsMap.get(normKey).push(item);
+                    });
+
+                    const sortedPlatformKeys = Array.from(groupsMap.keys()).sort((a, b) => {
+                        const diff = getPlatformSortOrder(a) - getPlatformSortOrder(b);
+                        if (diff !== 0) return diff;
+                        return a.localeCompare(b, 'es', { sensitivity: 'base' });
+                    });
+
+                    bodyContentHTML = `<div class="platform-subgroups">` + sortedPlatformKeys.map(platKey => {
+                        const platItems = groupsMap.get(platKey);
+                        const ratioKey = getPlatformRatioKey(platKey);
+                        const cardsHTML = platItems.map(item => createCardHTML(item, 'game', ratioKey)).join('');
+                        return `
+                            <div class="platform-subgroup">
+                                <div class="platform-subgroup-header">
+                                    <span class="platform-subgroup-title">${platKey}</span>
+                                    <span class="platform-subgroup-count">${platItems.length}</span>
+                                </div>
+                                <div class="games-grid">
+                                    ${cardsHTML}
+                                </div>
+                            </div>
+                        `;
+                    }).join('') + `</div>`;
+                } else {
+                    bodyContentHTML = `<p class="empty-section-msg">No se encontraron elementos.</p>`;
+                }
+
+                sectionEl.innerHTML = `
+                    <div class="accordion-header" onclick="playVaultSound(); toggleAccordion(this)">
+                        <div class="accordion-title-wrap">
+                            <span class="accordion-title">${section.label}</span>
+                            <span class="accordion-count">${sectionItems.length}</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            ${bodyContentHTML}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(sectionEl);
+            });
         }
 
         function renderMovies() {
@@ -1645,9 +1799,7 @@
 
             const sections = [
                 { key: 'FIGURAS', label: 'FIGURAS' },
-                { key: 'MANGA', label: 'MANGA / LIBROS' },
-                { key: 'EDICIONES', label: 'EDICIONES COLECCIONISTA' },
-                { key: 'MERCH', label: 'MERCH' }
+                { key: 'MANGA', label: 'MANGA / LIBROS' }
             ];
 
             sections.forEach(section => {
@@ -1721,14 +1873,36 @@
             });
         }
 
+        function isOngoingMangaSeries(series) {
+            return series && String(series.totalVolumes || '').trim() === '?';
+        }
+
+        function getNormalizedMangaVolumes(series) {
+            const rawVols = Array.isArray(series.volumes) ? series.volumes.map(v => (typeof v === 'string' ? v : '')) : [];
+            if (isOngoingMangaSeries(series)) {
+                let lastFilledIdx = -1;
+                for (let i = rawVols.length - 1; i >= 0; i--) {
+                    if (rawVols[i].trim() !== '') {
+                        lastFilledIdx = i;
+                        break;
+                    }
+                }
+                const slotCount = Math.max(1, lastFilledIdx + 2);
+                return Array.from({ length: slotCount }, (_, i) => rawVols[i] || '');
+            }
+            const total = Math.max(1, parseInt(series.totalVolumes, 10) || rawVols.length || 1);
+            return Array.from({ length: total }, (_, i) => rawVols[i] || '');
+        }
+
         function createMangaSeriesCardHTML(series) {
-            const vols = Array.isArray(series.volumes) ? series.volumes : [];
+            const ongoing = isOngoingMangaSeries(series);
+            const vols = getNormalizedMangaVolumes(series);
             const ownedCount = vols.filter(v => v && v.trim() !== '').length;
-            const total = parseInt(series.totalVolumes, 10) || vols.length || 1;
+            const totalLabel = ongoing ? '?' : vols.length;
             const coverImg = (vols[0] && vols[0].trim() !== '') ? vols[0] : (vols.find(v => v && v.trim() !== '') || '');
 
             const renderFanVol = (idx, posClass) => {
-                if (idx >= total) return '';
+                if (!ongoing && idx >= vols.length) return '';
                 const url = vols[idx] && vols[idx].trim() !== '' ? vols[idx] : '';
                 if (url) {
                     return `<div class="fan-vol ${posClass}"><img src="${url}" alt="Vol. ${idx + 1}" onerror="this.parentElement.innerHTML='<div class=\'fan-vol-empty\'><span>#${idx + 1}</span></div>'"></div>`;
@@ -1758,7 +1932,7 @@
                     <div class="game-details">
                         <h3 class="game-title">${series.title}</h3>
                         ${series.publisher ? `<div class="game-platform">${series.publisher}</div>` : ''}
-                        <span class="manga-progress-pill"><i class="fa-solid fa-layer-group"></i> ${ownedCount} / ${total} tomos</span>
+                        <span class="manga-progress-pill"><i class="fa-solid fa-layer-group"></i> ${ownedCount} / ${totalLabel} tomos</span>
                     </div>
                 </div>
             `;
@@ -1795,17 +1969,21 @@
             const id = document.getElementById('mangaSeriesId').value;
             const title = document.getElementById('mangaTitleInput').value.trim();
             const publisher = document.getElementById('mangaPublisherInput').value.trim();
-            const totalVolumes = Math.max(1, parseInt(document.getElementById('mangaTotalVolsInput').value, 10) || 1);
+            const rawVolsInput = document.getElementById('mangaTotalVolsInput').value.trim();
+            const isOngoing = rawVolsInput === '?';
+            const totalVolumes = isOngoing ? '?' : Math.max(1, parseInt(rawVolsInput, 10) || 1);
 
             if (id) {
                 const idx = mangaSeries.findIndex(x => x.id === id);
                 if (idx !== -1) {
                     const existingVols = Array.isArray(mangaSeries[idx].volumes) ? [...mangaSeries[idx].volumes] : [];
-                    const resizedVols = Array.from({ length: totalVolumes }, (_, i) => existingVols[i] || '');
+                    const resizedVols = isOngoing
+                        ? existingVols.map(v => (typeof v === 'string' ? v : ''))
+                        : Array.from({ length: totalVolumes }, (_, i) => existingVols[i] || '');
                     mangaSeries[idx] = { id, title, publisher, totalVolumes, volumes: resizedVols };
                 }
             } else {
-                const volumes = Array.from({ length: totalVolumes }, () => '');
+                const volumes = isOngoing ? [''] : Array.from({ length: totalVolumes }, () => '');
                 mangaSeries.unshift({ id: Date.now().toString(), title, publisher, totalVolumes, volumes });
             }
 
@@ -1828,18 +2006,19 @@
             const series = mangaSeries.find(x => x.id === seriesId);
             if (!series) return;
 
-            const total = parseInt(series.totalVolumes, 10) || 1;
-            if (!Array.isArray(series.volumes) || series.volumes.length !== total) {
-                const prev = Array.isArray(series.volumes) ? series.volumes : [];
-                series.volumes = Array.from({ length: total }, (_, i) => prev[i] || '');
-            }
+            const ongoing = isOngoingMangaSeries(series);
+            const vols = getNormalizedMangaVolumes(series);
+            series.volumes = [...vols];
 
-            const ownedCount = series.volumes.filter(v => v && v.trim() !== '').length;
+            const ownedCount = vols.filter(v => v && v.trim() !== '').length;
+            const totalLabel = ongoing ? '? (en publicación)' : `${vols.length} volúmenes`;
             document.getElementById('volumesModalTitle').innerText = series.title;
-            document.getElementById('volumesModalSubtitle').innerText = `${series.publisher} · ${ownedCount} de ${total} volúmenes en colección`;
+            document.getElementById('volumesModalSubtitle').innerText = ongoing
+                ? `${series.publisher} · ${ownedCount} volúmenes en colección · En publicación (?)`
+                : `${series.publisher} · ${ownedCount} de ${totalLabel} en colección`;
 
             const grid = document.getElementById('mangaVolumesGrid');
-            grid.innerHTML = series.volumes.map((coverUrl, idx) => {
+            grid.innerHTML = vols.map((coverUrl, idx) => {
                 const volNum = idx + 1;
                 const hasCover = coverUrl && coverUrl.trim() !== '';
 
@@ -1914,7 +2093,11 @@
             const series = mangaSeries.find(x => x.id === seriesId);
             if (!series) return;
 
+            if (!Array.isArray(series.volumes)) series.volumes = [];
+            while (series.volumes.length <= volIndex) series.volumes.push('');
             series.volumes[volIndex] = url;
+            series.volumes = getNormalizedMangaVolumes(series);
+
             syncVaultToGitHub();
             renderCollection();
             updateDashboardStats();
@@ -1925,7 +2108,11 @@
         function clearVolumeCover(seriesId, volIndex) {
             const series = mangaSeries.find(x => x.id === seriesId);
             if (!series) return;
+            if (!Array.isArray(series.volumes)) series.volumes = [];
+            while (series.volumes.length <= volIndex) series.volumes.push('');
             series.volumes[volIndex] = '';
+            series.volumes = getNormalizedMangaVolumes(series);
+
             syncVaultToGitHub();
             renderCollection();
             updateDashboardStats();
@@ -1940,11 +2127,11 @@
             if (isOpen) openSet.add(section.dataset.tag); else openSet.delete(section.dataset.tag);
         }
 
-        function createCardHTML(item, category) {
+        function createCardHTML(item, category, ratioKey = 'default') {
             const hasRating = item.rating !== null && item.rating !== undefined && item.rating !== '';
             return `
                 <div class="game-card">
-                    <div class="game-img-wrap">
+                    <div class="game-img-wrap" data-ratio="${ratioKey}">
                         <img src="${item.img}" alt="${item.title}" class="game-img" onerror="this.src='https://via.placeholder.com/600x400/241a3d/cdbff0?text=Vault'">
                         <div class="game-card-actions admin-only">
                             <button class="card-action-btn" onclick="playVaultSound(); openModal('${category}', '${item.id}')"><i class="fa-solid fa-pen"></i></button>
@@ -2041,7 +2228,7 @@
             if (category === 'game') tagOptions = ['JUGANDO', 'COMPLETADOS', 'ONLINE', 'EN PAUSA', 'PENDIENTES', 'ABANDONADOS'];
             if (category === 'movie') tagOptions = ['VISTOS', 'EN PAUSA', 'PENDIENTES'];
             if (category === 'anime') tagOptions = ['VIENDO', 'COMPLETADOS', 'EN PAUSA', 'PENDIENTES'];
-            if (category === 'collection') tagOptions = ['FIGURAS', 'EDICIONES', 'MERCH'];
+            if (category === 'collection') tagOptions = ['FIGURAS'];
 
             tagOptions.forEach(tag => {
                 const opt = document.createElement('option');
