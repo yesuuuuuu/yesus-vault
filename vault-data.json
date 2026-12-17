@@ -182,6 +182,15 @@
   "collection": [],
   "mangaSeries": [
     {
+      "id": "1797517951773",
+      "title": "Frieren: Antología",
+      "publisher": "Norma Editorial",
+      "totalVolumes": 1,
+      "volumes": [
+        ""
+      ]
+    },
+    {
       "id": "1797517846092",
       "title": "Dungeon Meshi: World Guide: The Adventurer's Bible Complete Edition",
       "publisher": "Kadokawa",
